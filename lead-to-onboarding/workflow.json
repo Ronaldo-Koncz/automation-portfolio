@@ -1,0 +1,335 @@
+{
+  "name": "Lead-to-Onboarding",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-anfrage",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "vorname",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Vorname').value.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "nachname",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Nachname').value ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "email",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'E-Mail').value.toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "interesse",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Interesse').map(f => f.options.find(o => f.value.includes(o.id)).text)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "quelle",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Wie bist du auf mich gekommen?').map(f => f.options.find(o => f.value.includes(o.id)).text)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "ziel",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Ziel').map(f => f.options.find(o => f.value.includes(o.id)).text)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "lauferfahrung",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Lauferfahrung').map(f => f.options.find(o => f.value.includes(o.id)).text)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "ort",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Vor Ort oder online').map(f => f.options.find(o => f.value.includes(o.id)).text)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "telefon",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Telefon').value ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "einwilligung",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Einwilligung').value.length > 0 }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "Felder-aufraeumen",
+      "name": "Felder aufraeumen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.einwilligung }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "E-Mail-und-Einwilligung-da",
+      "name": "E-Mail und Einwilligung da",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/contacts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "sendInBlueApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  email: $('Felder aufraeumen').item.json.email,\n  attributes: {\n    FIRSTNAME: $('Felder aufraeumen').item.json.vorname,\n    LASTNAME: $('Felder aufraeumen').item.json.nachname,\n    INTERESSE: ['Einzelcoaching','Ernährung','Coaching + Ernährung','Gruppenlauf / Run-Club'].indexOf($('Felder aufraeumen').item.json.interesse) + 1,\n    QUELLE: ['Instagram','Website','Strava','Gruppenlauf','Bekanntschaft'].indexOf($('Felder aufraeumen').item.json.quelle) + 1,\n    ZIEL: ['erster 10er','erster Halbmarathon','wieder anfangen','Sonstiges'].indexOf($('Felder aufraeumen').item.json.ziel) + 1,\n    LAUFERFAHRUNG: ['keine','gelegentlich','regelmäßig (2+ mal pro Woche)'].indexOf($('Felder aufraeumen').item.json.lauferfahrung) + 1,\n    ORT: ['vor Ort','online'].indexOf($('Felder aufraeumen').item.json.ort) + 1,\n    TELEFON: $('Felder aufraeumen').item.json.telefon\n  },\n  listIds: [3],\n  updateEnabled: true\n}) }}",
+        "options": {}
+      },
+      "id": "Brevo-Kontakt",
+      "name": "Brevo Kontakt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "fromEmail": "seeblicklaufcoaching@gmail.com",
+        "toEmail": "={{ $('Felder aufraeumen').item.json.email }}",
+        "subject": "=Schön, dass du dich meldest, {{ $('Felder aufraeumen').item.json.vorname }}",
+        "emailFormat": "text",
+        "text": "=Hey {{ $('Felder aufraeumen').item.json.vorname }},\n\nschön, dass du dich meldest! {{ ({'Einzelcoaching':'Du interessierst dich für ein Einzelcoaching mit persönlichem Laufplan.','Ernährung':'Du interessierst dich für eine Ernährungsberatung rund ums Laufen.','Coaching + Ernährung':'Du interessierst dich für Coaching und Ernährung zusammen.','Gruppenlauf / Run-Club':'Du möchtest bei den Gruppenläufen oder im Run-Club dabei sein. Zum Mitlaufen brauchst du keinen Termin, komm einfach donnerstags am See vorbei.'})[$('Felder aufraeumen').item.json.interesse] }}\n\nIch helfe dir gern dabei, {{ ({'erster 10er':'deinen ersten 10er zu laufen','erster Halbmarathon':'deinen ersten Halbmarathon zu laufen','wieder anfangen':'wieder ins Laufen zu kommen'})[$('Felder aufraeumen').item.json.ziel] ?? 'dein Laufziel zu erreichen' }}. Du musst nicht schnell sein, nur anfangen.\n\nWenn du magst, sprechen wir in einem kostenlosen Erstgespräch (etwa 30 Minuten) darüber, was du vorhast und wie ich dich unterstützen kann. Schick mir dafür einfach drei Termine, die dir passen, als Antwort auf diese Mail. Ich suche mir einen davon aus und sage dir Bescheid.\n\nLiebe Grüße\nKathrin\nSeeblick Laufcoaching",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "Willkommensmail",
+      "name": "Willkommensmail",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Felder aufraeumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Felder aufraeumen": {
+      "main": [
+        [
+          {
+            "node": "E-Mail und Einwilligung da",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-Mail und Einwilligung da": {
+      "main": [
+        [
+          {
+            "node": "Brevo Kontakt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Brevo Kontakt": {
+      "main": [
+        [
+          {
+            "node": "Willkommensmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "body": {
+            "eventType": "FORM_RESPONSE",
+            "data": {
+              "formId": "db6rdD",
+              "fields": [
+                {
+                  "label": "Vorname",
+                  "value": "Lisa"
+                },
+                {
+                  "label": "Nachname",
+                  "value": "Testfrau"
+                },
+                {
+                  "label": "E-Mail",
+                  "value": "  SeeblickLaufcoaching+Test4@gmail.com "
+                },
+                {
+                  "label": "Interesse",
+                  "value": [
+                    "a"
+                  ],
+                  "options": [
+                    {
+                      "id": "a",
+                      "text": "Einzelcoaching"
+                    }
+                  ]
+                },
+                {
+                  "label": "Wie bist du auf mich gekommen?",
+                  "value": [
+                    "b"
+                  ],
+                  "options": [
+                    {
+                      "id": "b",
+                      "text": "Instagram"
+                    }
+                  ]
+                },
+                {
+                  "label": "Ziel",
+                  "value": [
+                    "c"
+                  ],
+                  "options": [
+                    {
+                      "id": "c",
+                      "text": "erster 10er"
+                    }
+                  ]
+                },
+                {
+                  "label": "Lauferfahrung",
+                  "value": [
+                    "d"
+                  ],
+                  "options": [
+                    {
+                      "id": "d",
+                      "text": "gelegentlich"
+                    }
+                  ]
+                },
+                {
+                  "label": "Vor Ort oder online",
+                  "value": [
+                    "e"
+                  ],
+                  "options": [
+                    {
+                      "id": "e",
+                      "text": "online"
+                    }
+                  ]
+                },
+                {
+                  "label": "Telefon",
+                  "value": null
+                },
+                {
+                  "label": "Einwilligung",
+                  "value": [
+                    "f"
+                  ],
+                  "options": [
+                    {
+                      "id": "f",
+                      "text": "Ja"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

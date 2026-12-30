@@ -5,22 +5,69 @@
 ## Ergebnis
 | | Vorher | Nachher |
 |---|---|---|
-| Zeit bis zur ersten Antwort | 2 bis 4 Tage (simuliert) | folgt nach dem Test in Modul 3 |
-| Handarbeit pro Lead | rund 4 Minuten (gemessen, eine Messung) | folgt nach dem Test in Modul 3 |
+| Zeit bis zur ersten Antwort | 2 bis 4 Tage (simuliert) | rund 7 Sekunden (gemessen, eine Messung) |
+| Handarbeit pro Lead | rund 4 Minuten (gemessen, eine Messung) | keine |
 
-Die Antwortzeit vorher stammt aus einem simulierten Discovery-Gespräch. Die Handarbeit ist gemessen, aber nur in einem Durchlauf. Details stehen in [scope.md](scope.md).
+Die Antwortzeit vorher stammt aus einem simulierten Discovery-Gespräch. Die Handarbeit ist gemessen, aber nur in einem Durchlauf. Nachher: Stoppuhr vom Absenden des Formulars bis zur Mail im Postfach (6,74 Sekunden), davon rund 3,9 Sekunden im n8n-Workflow. Details stehen in [scope.md](scope.md).
 
 ## Problem
 Ein kleines Laufcoaching bekommt Anfragen über Instagram, Mail, Strava und Zettel nach dem Gruppenlauf, beantwortet sie abends nebenbei und lässt Interessenten so tagelang warten oder verliert sie ganz. Ziel ist, dass jede Formular-Anfrage in unter einer Minute eine persönliche Antwort bekommt und ohne Handarbeit im CRM landet.
 
 ## Lösung
-Tally, n8n, Brevo, Gmail. Screenshot `workflow.png`: folgt in Modul 3.
+Tally, n8n, Brevo, Gmail.
+
+![Workflow in n8n: Webhook, Felder aufräumen, Prüfung, Brevo-Kontakt, Willkommensmail](workflow.png)
 
 ## Wie es funktioniert
 1. Formular schickt die Anfrage per Webhook an n8n
 2. n8n prüft E-Mail und Einwilligung
 3. Kontakt in Brevo anlegen oder aktualisieren
 4. Willkommensmail senden
+
+## So sieht es aus
+Echter Durchlauf am 30.12.2026: Testanfrage „Manfred Läufer“ (erfunden) über das Tally-Formular.
+
+**Das Anfrageformular** ([selbst ansehen](https://tally.so/r/db6rdD)), Screenshot vom leeren Formular:
+
+<img src="screenshots/formular.png" alt="Anfrageformular in Tally mit allen Feldern bis zur Einwilligung" width="420">
+
+**Der Lauf in n8n**, alle Schritte erfolgreich:
+
+![Erfolgreicher Lauf in n8n](screenshots/live-n8n-lauf.png)
+
+**Der Kontakt in Brevo**, Felder automatisch ausgefüllt, Liste „Anfragen“:
+
+![Kontakt in Brevo](screenshots/live-brevo-kontakt.png)
+
+**Die automatische Willkommensmail:**
+
+![Willkommensmail im Posteingang](screenshots/live-willkommensmail.png)
+
+**Die gestoppte Zeit:**
+
+![Stoppuhr mit 6,74 Sekunden](screenshots/live-stoppuhr.png)
+
+## Sonderfälle getestet
+Am 30.12.2026 mit Testdaten direkt an den Webhook geschickt, ohne Tally.
+
+| Fall | Erwartet | Ergebnis |
+|---|---|---|
+| Dieselbe E-Mail kommt noch einmal | kein zweiter Kontakt | Kontakt wurde aktualisiert, keine Dublette. Die Willkommensmail wird dabei erneut verschickt. |
+| Anfrage ohne Einwilligung | kein Kontakt, keine Mail | Der Lauf endet an der Prüfung. |
+
+**Ohne Einwilligung** bleiben Brevo und Mail grau, sie werden nicht ausgeführt:
+
+![Lauf ohne Einwilligung endet an der Prüfung](screenshots/test-ohne-einwilligung.png)
+
+**Nach dem doppelten Eintrag** gibt es den Testkontakt Lisa weiterhin nur einmal:
+
+![Kontaktliste in Brevo ohne Dublette](screenshots/test-keine-dublette.png)
+
+## Grenzen
+- n8n läuft lokal. Für den Test war es über einen temporären Cloudflare-Tunnel erreichbar, ein Dauerbetrieb ist das nicht.
+- Wer das Formular zweimal abschickt, bekommt die Willkommensmail zweimal.
+- Der Webhook prüft keine Signatur von Tally.
+- Die Einwilligung wird nur in n8n geprüft. Brevo speichert sie nicht als Feld, ein Nachweis am Kontakt fehlt also.
 
 ## Bewusst weggelassen
 - Instagram- und Strava-DMs werden nicht automatisch erfasst. Dafür gibt es einen Textbaustein mit dem Formular-Link.
@@ -34,9 +81,10 @@ Tally, n8n, Brevo, Gmail. Screenshot `workflow.png`: folgt in Modul 3.
 
 ## Nächste Schritte
 1. Buchungslink in der Willkommensmail, damit das Hin und Her um den Termin ganz wegfällt.
-2. Weitere Schritte folgen nach dem MVP.
+2. Bei bekannter E-Mail keine zweite Willkommensmail senden.
+3. Einwilligung mit Zeitpunkt am Kontakt in Brevo speichern.
 
 ## Selbst ausprobieren
-`workflow.json` (folgt in Modul 3) in n8n importieren, eigene Credentials für Brevo und Gmail anlegen.
+[`workflow.json`](workflow.json) in n8n importieren, eigene Credentials für Brevo und Gmail anlegen.
 
 Alle Daten sind fiktiv (Demo-Marke).
