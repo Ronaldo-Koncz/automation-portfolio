@@ -2,13 +2,18 @@
 
 **Kurz:** Anfragen werden ohne Handarbeit zum Kontakt im CRM und bekommen in unter einer Minute eine Willkommensmail.
 
+## Demo-Video
+[![Vorschau: Formular absenden, die Willkommensmail erscheint im Postfach](demo-vorschau.gif)](demo.mp4)
+
+**[Ganzes Video ansehen](demo.mp4)** (48 Sekunden, ohne Ton). Fiktive Marke, Testdaten. Vom Absenden bis zur Mail im Posteingang vergingen in diesem Durchlauf 3,0 Sekunden.
+
 ## Ergebnis
 | | Vorher | Nachher |
 |---|---|---|
-| Zeit bis zur ersten Antwort | 2 bis 4 Tage (simuliert) | rund 7 Sekunden (gemessen, eine Messung) |
+| Zeit bis zur ersten Antwort | 2 bis 4 Tage (simuliert) | rund 7 und 3,0 Sekunden (zwei Einzelmessungen) |
 | Handarbeit pro Lead | rund 4 Minuten (gemessen, eine Messung) | keine |
 
-Die Antwortzeit vorher stammt aus einem simulierten Discovery-Gespräch. Die Handarbeit ist gemessen, aber nur in einem Durchlauf. Nachher: Stoppuhr vom Absenden des Formulars bis zur Mail im Postfach (6,74 Sekunden), davon rund 3,9 Sekunden im n8n-Workflow. Details stehen in [scope.md](scope.md).
+Die Antwortzeit vorher stammt aus einem simulierten Discovery-Gespräch. Die Handarbeit ist gemessen, aber nur in einem Durchlauf. Nachher, erste Messung: Stoppuhr vom Absenden des Formulars bis zur Mail im Postfach (6,74 Sekunden), davon rund 3,9 Sekunden im n8n-Workflow. Zweite Messung: aus den Einzelbildern der Videoaufnahme, vom Klick auf „Anfrage senden“ bis die Mail im Posteingang erscheint (3,0 Sekunden). Details stehen in [scope.md](scope.md).
 
 ## Problem
 Ein kleines Laufcoaching bekommt Anfragen über Instagram, Mail, Strava und Zettel nach dem Gruppenlauf, beantwortet sie abends nebenbei und lässt Interessenten so tagelang warten oder verliert sie ganz. Ziel ist, dass jede Formular-Anfrage in unter einer Minute eine persönliche Antwort bekommt und ohne Handarbeit im CRM landet.
