@@ -21,7 +21,7 @@ Tally, n8n, Brevo, Gmail.
 ## Wie es funktioniert
 1. Formular schickt die Anfrage per Webhook an n8n
 2. n8n prüft E-Mail und Einwilligung
-3. Kontakt in Brevo anlegen oder aktualisieren
+3. Kontakt in Brevo anlegen oder aktualisieren, mit Einwilligungsnachweis
 4. Willkommensmail senden
 
 ## So sieht es aus
@@ -63,11 +63,23 @@ Am 30.12.2026 mit Testdaten direkt an den Webhook geschickt, ohne Tally.
 
 ![Kontaktliste in Brevo ohne Dublette](screenshots/test-keine-dublette.png)
 
+## Einwilligungsnachweis
+Der Workflow speichert die Einwilligung am Kontakt in Brevo, damit später sichtbar ist, wann jemand wozu zugestimmt hat:
+
+| Feld | Inhalt |
+|---|---|
+| `EINWILLIGUNG` | Ja oder Nein |
+| `EINWILLIGUNG_AM` | Zeitpunkt in UTC: die Absendezeit aus Tally, falls sie fehlt der Zeitpunkt des Laufs. Als Text, weil das Datumsfeld in Brevo keine Uhrzeit speichert. |
+| `EINWILLIGUNG_TEXT` | der Satz, dem die Person zugestimmt hat |
+
+<img src="screenshots/einwilligung-brevo.png" alt="Testkontakt Nina Nachweis in Brevo mit den drei Einwilligungsfeldern" width="240">
+
+Geprüft am 30.12.2026 mit Testdaten direkt am Webhook, nicht erneut über Tally. Ältere Kontakte haben die Felder leer. Der Nachweis belegt nur, dass das Häkchen gesetzt war, nicht dass die E-Mail-Adresse der Person gehört.
+
 ## Grenzen
 - n8n läuft lokal. Für den Test war es über einen temporären Cloudflare-Tunnel erreichbar, ein Dauerbetrieb ist das nicht.
 - Wer das Formular zweimal abschickt, bekommt die Willkommensmail zweimal.
 - Der Webhook prüft keine Signatur von Tally.
-- Die Einwilligung wird nur in n8n geprüft. Brevo speichert sie nicht als Feld, ein Nachweis am Kontakt fehlt also.
 
 ## Bewusst weggelassen
 - Instagram- und Strava-DMs werden nicht automatisch erfasst. Dafür gibt es einen Textbaustein mit dem Formular-Link.
@@ -82,9 +94,9 @@ Am 30.12.2026 mit Testdaten direkt an den Webhook geschickt, ohne Tally.
 ## Nächste Schritte
 1. Buchungslink in der Willkommensmail, damit das Hin und Her um den Termin ganz wegfällt.
 2. Bei bekannter E-Mail keine zweite Willkommensmail senden.
-3. Einwilligung mit Zeitpunkt am Kontakt in Brevo speichern.
+3. Ausbaustufe: Double-Opt-in per Bestätigungslink, bevor Newsletter oder Werbung dazukommen.
 
 ## Selbst ausprobieren
-[`workflow.json`](workflow.json) in n8n importieren, eigene Credentials für Brevo und Gmail anlegen.
+[`workflow.json`](workflow.json) in n8n importieren, eigene Credentials für Brevo und Gmail anlegen und in Brevo die Kontaktattribute anlegen, die der Schritt „Brevo Kontakt“ sendet.
 
 Alle Daten sind fiktiv (Demo-Marke).

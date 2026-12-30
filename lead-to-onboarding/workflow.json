@@ -79,6 +79,18 @@
               "name": "einwilligung",
               "value": "={{ $json.body.data.fields.find(f => f.label === 'Einwilligung').value.length > 0 }}",
               "type": "boolean"
+            },
+            {
+              "id": "a10",
+              "name": "einwilligung_am",
+              "value": "={{ $json.body.data.createdAt ?? $json.body.createdAt ?? $now.toUTC().toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a11",
+              "name": "einwilligung_text",
+              "value": "={{ $json.body.data.fields.filter(f => f.label === 'Einwilligung').map(f => f.options.find(o => f.value.includes(o.id))?.text)[0] ?? '' }}",
+              "type": "string"
             }
           ]
         },
@@ -145,7 +157,7 @@
         "nodeCredentialType": "sendInBlueApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({\n  email: $('Felder aufraeumen').item.json.email,\n  attributes: {\n    FIRSTNAME: $('Felder aufraeumen').item.json.vorname,\n    LASTNAME: $('Felder aufraeumen').item.json.nachname,\n    INTERESSE: ['Einzelcoaching','Ernährung','Coaching + Ernährung','Gruppenlauf / Run-Club'].indexOf($('Felder aufraeumen').item.json.interesse) + 1,\n    QUELLE: ['Instagram','Website','Strava','Gruppenlauf','Bekanntschaft'].indexOf($('Felder aufraeumen').item.json.quelle) + 1,\n    ZIEL: ['erster 10er','erster Halbmarathon','wieder anfangen','Sonstiges'].indexOf($('Felder aufraeumen').item.json.ziel) + 1,\n    LAUFERFAHRUNG: ['keine','gelegentlich','regelmäßig (2+ mal pro Woche)'].indexOf($('Felder aufraeumen').item.json.lauferfahrung) + 1,\n    ORT: ['vor Ort','online'].indexOf($('Felder aufraeumen').item.json.ort) + 1,\n    TELEFON: $('Felder aufraeumen').item.json.telefon\n  },\n  listIds: [3],\n  updateEnabled: true\n}) }}",
+        "jsonBody": "={{ JSON.stringify({\n  email: $('Felder aufraeumen').item.json.email,\n  attributes: {\n    FIRSTNAME: $('Felder aufraeumen').item.json.vorname,\n    LASTNAME: $('Felder aufraeumen').item.json.nachname,\n    INTERESSE: ['Einzelcoaching','Ernährung','Coaching + Ernährung','Gruppenlauf / Run-Club'].indexOf($('Felder aufraeumen').item.json.interesse) + 1,\n    QUELLE: ['Instagram','Website','Strava','Gruppenlauf','Bekanntschaft'].indexOf($('Felder aufraeumen').item.json.quelle) + 1,\n    ZIEL: ['erster 10er','erster Halbmarathon','wieder anfangen','Sonstiges'].indexOf($('Felder aufraeumen').item.json.ziel) + 1,\n    LAUFERFAHRUNG: ['keine','gelegentlich','regelmäßig (2+ mal pro Woche)'].indexOf($('Felder aufraeumen').item.json.lauferfahrung) + 1,\n    ORT: ['vor Ort','online'].indexOf($('Felder aufraeumen').item.json.ort) + 1,\n    TELEFON: $('Felder aufraeumen').item.json.telefon,\n    EINWILLIGUNG: $('Felder aufraeumen').item.json.einwilligung,\n    EINWILLIGUNG_AM: $('Felder aufraeumen').item.json.einwilligung_am,\n    EINWILLIGUNG_TEXT: $('Felder aufraeumen').item.json.einwilligung_text\n  },\n  listIds: [3],\n  updateEnabled: true\n}) }}",
         "options": {}
       },
       "id": "Brevo-Kontakt",
