@@ -74,7 +74,7 @@ Der Workflow speichert die Einwilligung am Kontakt in Brevo, damit später sicht
 
 <img src="screenshots/einwilligung-brevo.png" alt="Testkontakt Nina Nachweis in Brevo mit den drei Einwilligungsfeldern" width="240">
 
-Geprüft am 30.12.2026 mit Testdaten direkt am Webhook, nicht erneut über Tally. Ältere Kontakte haben die Felder leer. Der Nachweis belegt nur, dass das Häkchen gesetzt war, nicht dass die E-Mail-Adresse der Person gehört.
+Geprüft zuerst mit Testdaten direkt am Webhook, am 30.12.2026 auch über das echte Tally-Formular bestätigt. Ältere Kontakte haben die Felder leer. Der Nachweis belegt nur, dass das Häkchen gesetzt war, nicht dass die E-Mail-Adresse der Person gehört.
 
 ## Grenzen
 - n8n läuft lokal. Für den Test war es über einen temporären Cloudflare-Tunnel erreichbar, ein Dauerbetrieb ist das nicht.
