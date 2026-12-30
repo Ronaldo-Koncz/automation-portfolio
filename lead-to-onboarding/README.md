@@ -3,9 +3,9 @@
 **Kurz:** Anfragen werden ohne Handarbeit zum Kontakt im CRM und bekommen in unter einer Minute eine Willkommensmail.
 
 ## Demo-Video
-[![Vorschau: Formular absenden, die Willkommensmail erscheint im Postfach](demo-vorschau.gif)](demo.mp4)
+[![Vorschau: Formular absenden, die Willkommensmail erscheint im Postfach](demo-vorschau.gif)](demo.mp4?raw=true)
 
-**[Ganzes Video ansehen](demo.mp4)** (48 Sekunden, ohne Ton). Fiktive Marke, Testdaten. Vom Absenden bis zur Mail im Posteingang vergingen in diesem Durchlauf 3,0 Sekunden.
+**[Ganzes Video herunterladen](demo.mp4?raw=true)** (48 Sekunden, ohne Ton). Fiktive Marke, Testdaten. Vom Absenden bis zur Mail im Posteingang vergingen in diesem Durchlauf 3,0 Sekunden.
 
 ## Ergebnis
 | | Vorher | Nachher |
