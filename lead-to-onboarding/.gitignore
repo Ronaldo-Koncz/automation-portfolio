@@ -4,3 +4,7 @@ todo.md
 CLAUDE.md
 .obsidian/
 .trash/
+
+# Zugangsdaten: nur lokal, nie ins Repo
+.secrets/
+*.env

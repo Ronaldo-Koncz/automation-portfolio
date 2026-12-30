@@ -6,9 +6,9 @@
 | | Vorher | Nachher |
 |---|---|---|
 | Zeit bis zur ersten Antwort | 2 bis 4 Tage (simuliert) | folgt nach dem Test in Modul 3 |
-| Handarbeit pro Lead | wird in Modul 2 gestoppt | folgt nach dem Test in Modul 3 |
+| Handarbeit pro Lead | rund 4 Minuten (gemessen, eine Messung) | folgt nach dem Test in Modul 3 |
 
-Die Vorher-Werte stammen aus einem simulierten Discovery-Gespräch. Details stehen in [scope.md](scope.md).
+Die Antwortzeit vorher stammt aus einem simulierten Discovery-Gespräch. Die Handarbeit ist gemessen, aber nur in einem Durchlauf. Details stehen in [scope.md](scope.md).
 
 ## Problem
 Ein kleines Laufcoaching bekommt Anfragen über Instagram, Mail, Strava und Zettel nach dem Gruppenlauf, beantwortet sie abends nebenbei und lässt Interessenten so tagelang warten oder verliert sie ganz. Ziel ist, dass jede Formular-Anfrage in unter einer Minute eine persönliche Antwort bekommt und ohne Handarbeit im CRM landet.
